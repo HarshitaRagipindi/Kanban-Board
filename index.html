@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Kanban Board</h1>
+            <div class="header-actions">
+                <button class="btn-secondary" id="exportBtn">📥 Export</button>
+                <button class="btn-secondary" id="importBtn">📤 Import</button>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </div>
+        </header>
+
+        <!-- Search/Filter -->
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="🔍 Search tasks..." autocomplete="off">
+            <select id="filterPriority">
+                <option value="">All Priorities</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="board" id="board">
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <h2>📝 To Do</h2>
+                    <span class="task-count" id="count-todo">0</span>
+                </div>
+                <button class="add-task-btn" onclick="openTaskModal('todo')">+ Add Task</button>
+                <div class="tasks" id="tasks-todo"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+                <div class="column-header">
+                    <h2>⚡ In Progress</h2>
+                    <span class="task-count" id="count-progress">0</span>
+                </div>
+                <button class="add-task-btn" onclick="openTaskModal('progress')">+ Add Task</button>
+                <div class="tasks" id="tasks-progress"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h2>✅ Done</h2>
+                    <span class="task-count" id="count-done">0</span>
+                </div>
+                <button class="add-task-btn" onclick="openTaskModal('done')">+ Add Task</button>
+                <div class="tasks" id="tasks-done"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Task</h3>
+                <span class="close" onclick="closeTaskModal()">&times;</span>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <input type="hidden" id="taskStatus">
+                
+                <label>Title *</label>
+                <input type="text" id="taskTitle" placeholder="Enter task title" required>
+                
+                <label>Description</label>
+                <textarea id="taskDescription" placeholder="Enter task description (optional)" rows="4"></textarea>
+                
+                <label>Priority</label>
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                
+                <label>Due Date</label>
+                <input type="date" id="taskDueDate">
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeTaskModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
